@@ -1,0 +1,27 @@
+# Pushing a version tag builds the download and attaches it to a draft release. A person publishes the draft.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/Tests.csproj -c Release
+      - run: >
+          dotnet publish src/App/App.csproj -c Release -r win-x64 --self-contained true
+          -p:Version=${GITHUB_REF_NAME#v} -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none -o out
+      - run: cd out && sha256sum airpodmax-eq-win.exe | tee airpodmax-eq-win.exe.sha256
+      - run: gh release create "$GITHUB_REF_NAME" out/airpodmax-eq-win.exe out/airpodmax-eq-win.exe.sha256 --draft --verify-tag --title "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

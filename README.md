@@ -17,11 +17,11 @@ Only AirPods Max are affected. Other speakers and headphones keep their normal s
 
 1. Install [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). It is the free engine that applies the sound.
 2. In its device list, tick **AirPods Max**. Restart Windows if the sound does not change.
-3. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), then run this in the project folder:
+3. Download `airpodmax-eq-win.exe` from the [latest release](https://github.com/thefallofdev/airpodmax-eq-win/releases/latest) and open it.
+   There is nothing to install. It needs a 64-bit Intel or AMD PC.
 
-```powershell
-dotnet run --project src/App -c Release
-```
+The app is not code-signed, so Windows may warn about an unknown publisher. The download is built by GitHub from this
+source code, and its SHA-256 checksum is published next to it. You can also build it yourself (see [Develop](#develop)).
 
 Closing the window keeps the app in the tray. Your sound settings stay active even after you quit.
 
@@ -48,7 +48,10 @@ not signed by Microsoft. This also lets other unsigned audio add-ons load, and m
 
 ## Develop
 
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 ```powershell
+dotnet run --project src/App -c Release
 dotnet test tests/Tests.csproj
 ```
 

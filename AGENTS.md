@@ -6,6 +6,7 @@ Windows 11 equalizer for AirPods Max. WPF on .NET 10; Equalizer APO does the aud
 - Build: `dotnet build src/App/App.csproj`
 - Test: `dotnet test tests/Tests.csproj`
 - Real engine check: same, with `MAXEQ_ENGINE_TEST=1` (needs Equalizer APO; swaps the live config and restores it)
+- Release: push a tag such as `v0.1.0`. GitHub builds a draft; run that exact file before publishing it.
 
 ## Rules
 - `src/Core` has no UI or Windows code. Anything that affects sound belongs there, with a test.
