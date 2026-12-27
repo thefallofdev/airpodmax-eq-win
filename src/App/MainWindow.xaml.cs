@@ -45,6 +45,10 @@ public partial class MainWindow : Window
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open", null, (_, _) => Reveal());
         menu.Items.Add(_trayPower);
+        var startup = new Forms.ToolStripMenuItem("Start with Windows");
+        startup.Click += (_, _) => SetStartup(!startup.Checked);
+        menu.Items.Add(startup);
+        menu.Opening += (_, _) => startup.Checked = StartWithWindows.Enabled; // It can also be changed in Windows.
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit (sound settings stay active)", null, (_, _) => Quit());
         using var icon = Application.GetResourceStream(new Uri("icon.ico", UriKind.Relative)).Stream;
@@ -303,6 +307,16 @@ public partial class MainWindow : Window
     {
         if (!_quitting) { e.Cancel = true; Hide(); }
         base.OnClosing(e);
+    }
+
+    private void SetStartup(bool on)
+    {
+        try { StartWithWindows.Enabled = on; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            SetError("Starting with Windows could not be changed. " + e.Message);
+            Reveal();
+        }
     }
 
     private void Quit()

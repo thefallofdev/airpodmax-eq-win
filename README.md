@@ -23,6 +23,8 @@ Only AirPods Max are affected. Other speakers and headphones keep their normal s
 The app is not code-signed, so Windows may warn about an unknown publisher. The download is built by GitHub from this
 source code, and its SHA-256 checksum is published next to it. You can also build it yourself (see [Develop](#develop)).
 
+To open the app in the tray whenever you sign in, right-click its tray icon and tick **Start with Windows**.
+
 Closing the window keeps the app in the tray. Your sound settings stay active even after you quit.
 
 ### Before you install Equalizer APO
@@ -32,7 +34,7 @@ not signed by Microsoft. This also lets other unsigned audio add-ons load, and m
 
 ### Undo everything
 
-1. Turn **EQ** off, then quit from the tray.
+1. Turn **EQ** off, untick **Start with Windows** in the tray menu, then quit from the tray.
 2. In `C:\Program Files\EqualizerAPO\config`, restore `config.before-airpodmax-eq-win.txt` over `config.txt`, and delete `airpodmax-eq-win.txt`.
 3. To remove the engine too, uninstall Equalizer APO. Then check whether `DisableProtectedAudioDG` is still present in
    `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Audio`, and delete it if nothing else needs it.
@@ -42,8 +44,9 @@ not signed by Microsoft. This also lets other unsigned audio add-ons load, and m
 - **Correction uses original AirPods Max data.** No ready-made correction for AirPods Max 2 was available when this was
   written. The headphones also adapt their own sound to fit and volume, so trust your ears over the curve.
 - **Noise control and battery are not included.** See [what the USB-C connection exposes](docs/usb-notes.md).
-- **Tested with** AirPods Max over USB-C on Windows 11 with Equalizer APO 1.4.2. Bluetooth should work, because the
-  headphones are matched by name, but it is untested. If you renamed them, keep "AirPods Max" in the name.
+- **Tested with** AirPods Max over USB-C and Bluetooth on Windows 11 with Equalizer APO 1.4.2. Tick both connections in its
+  device list to keep the EQ when you switch. The headphones are matched by name, so if you renamed them, keep
+  "AirPods Max" in the name.
 - **Exclusive-mode apps** (some music players and studio software) bypass Windows audio effects, including this one.
 
 ## Develop
